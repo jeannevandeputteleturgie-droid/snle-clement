@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b8cadb">
+  <title>SNLE — Clément Métayer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="shell-header">
+      <span class="brand">SNLE PATROUILLE</span>
+      <span id="pet-name-badge" class="pill">Clément Métayer • Élève maistrancier</span>
+    </header>
+
+    <section class="needs-strip" aria-label="Besoins">
+      <div class="stat">
+        <div class="stat-label"><span>Faim</span><b id="value-hunger">20/20</b></div>
+        <div class="bar"><i id="bar-hunger"></i></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Fatigue</span><b id="value-fatigue">20/20</b></div>
+        <div class="bar"><i id="bar-fatigue"></i></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Bonheur</span><b id="value-happiness">20/20</b></div>
+        <div class="bar"><i id="bar-happiness"></i></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Saleté</span><b id="value-dirt">20/20</b></div>
+        <div class="bar"><i id="bar-dirt"></i></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label"><span>Amusement</span><b id="value-fun">20/20</b></div>
+        <div class="bar"><i id="bar-fun"></i></div>
+      </div>
+    </section>
+
+    <section class="ring-layout" aria-label="Écran et actions">
+      <button class="action pos-1" data-action="feed" type="button" title="Nourrir">
+        <img src="images/pomme.png" alt="Nourrir">
+        <span>Nourrir</span>
+      </button>
+      <button class="action pos-2" data-action="clean" type="button" title="Laver">
+        <img src="images/savon.png" alt="Laver">
+        <span>Laver</span>
+      </button>
+      <button class="action pos-3" data-action="play" type="button" title="Jouer">
+        <img src="images/balle.png" alt="Jouer">
+        <span>Jouer</span>
+      </button>
+      <button class="action pos-4" data-action="hand" type="button" title="Caresser ou frapper">
+        <img src="images/main.png" alt="Main">
+        <span>Main</span>
+      </button>
+      <button class="action pos-5" data-action="heal" type="button" title="Soigner">
+        <img src="images/thermometre.png" alt="Soigner">
+        <span>Soigner</span>
+      </button>
+
+      <div class="lcd-screen">
+        <div id="mood-bubble" class="mood-bubble">Élève maistrancier — 10 clics pour Second maître</div>
+        <button id="pet-button" class="pet-button" type="button" title="Cliquer sur Clément Métayer">
+          <img id="pet-image" src="images/oeuf.png" alt="Clément Métayer">
+        </button>
+        <img id="action-fx" class="action-fx hidden" src="" alt="">
+        <p id="pet-status" class="pet-status">Clics : 0 / 10</p>
+
+        <div id="nickname-box" class="overlay-card hidden">
+          <p>L'œuf éclot ! Donne un surnom de sous-marin à Clément :</p>
+          <form id="nickname-form" class="nickname-form">
+            <input id="nickname-input" type="text" maxlength="24" placeholder="Ex. Grand Bleu" required>
+            <button type="submit" class="choice-btn good">Valider</button>
+          </form>
+        </div>
+
+        <div id="hand-choice" class="overlay-card hidden">
+          <p>Que faire avec la main ?</p>
+          <div class="choice-row">
+            <button id="btn-caress" class="choice-btn good" type="button">Caresser</button>
+            <button id="btn-hit" class="choice-btn bad" type="button">Frapper</button>
+            <button id="btn-cancel-hand" class="choice-btn neutral" type="button">Annuler</button>
+          </div>
+        </div>
+
+        <div id="letter-choice" class="overlay-card hidden">
+          <p>Courrier SNLE</p>
+          <div class="choice-row">
+            <button id="btn-open-letter" class="choice-btn good" type="button">Ouvrir une lettre</button>
+            <button id="btn-write-poem-choice" class="choice-btn neutral" type="button">Écrire un poème</button>
+            <button id="btn-cancel-letter" class="choice-btn bad" type="button">Fermer</button>
+          </div>
+        </div>
+
+        <div id="letter-modal" class="overlay-card letter-card hidden">
+          <p id="letter-modal-title">Courrier SNLE</p>
+          <div id="letters-inbox" class="letters-inbox hidden"></div>
+
+          <form id="poem-form" class="poem-form hidden">
+            <label for="rhyme-select" class="small-label">Choisir la rime :</label>
+            <select id="rhyme-select"></select>
+            <p id="rhyme-example" class="rhyme-example"></p>
+            <div id="poem-lines" class="poem-lines"></div>
+            <button type="submit" class="choice-btn good">Envoyer la lettre</button>
+          </form>
+
+          <div class="choice-row">
+            <button id="btn-delete-letter" class="choice-btn bad hidden" type="button">Supprimer</button>
+            <button id="btn-close-letter" class="choice-btn neutral" type="button">Fermer</button>
+          </div>
+        </div>
+
+        <button id="evolve-button" class="evolve-button hidden" type="button">
+          Passer Officier sous-marinier !
+        </button>
+
+        <button id="sleep-overlay" class="sleep-overlay hidden" type="button">
+          <span>💤</span>
+          <strong>Bannette — clique 20 fois pour le réveiller</strong>
+          <span id="sleep-clicks">0 / 20 clics</span>
+        </button>
+      </div>
+
+      <button class="action pos-6" data-action="sleep" type="button" title="Mettre au lit (20 clics pour réveiller)">
+        <img src="images/lit.png" alt="Lit">
+        <span>Lit (20 clics)</span>
+      </button>
+      <button class="action pos-7" data-action="sport" type="button" title="Sport (salit et fatigue)">
+        <img src="images/note.png" alt="Sport">
+        <span>Sport</span>
+      </button>
+      <button class="action pos-8" data-action="sonar" type="button" title="Écouter le sonar">
+        <img src="images/micro.png" alt="Écouter le sonar">
+        <span>Sonar</span>
+      </button>
+      <button class="action pos-9" data-action="letter" type="button" title="Lettre">
+        <img src="images/lettre.png" alt="Lettre">
+        <span>Lettre</span>
+      </button>
+      <button class="action pos-10" data-action="alcohol" type="button" title="Alcool">
+        <img src="images/alcool.png" alt="Alcool">
+        <span>Alcool</span>
+      </button>
+    </section>
+
+    <section class="status-footer">
+      <div class="skill-pill">
+        Sport : <strong id="sport-level">Éveil</strong>
+        (<span id="sport-points">0</span> pts)
+      </div>
+      <div id="illness-box" class="illness-box hidden"></div>
+      <div class="tama-buttons" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <details class="drawer" open>
+        <summary>Journal de bord</summary>
+        <ul id="event-log"></ul>
+      </details>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
